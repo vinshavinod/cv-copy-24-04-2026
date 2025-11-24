@@ -15,4 +15,4 @@ __pycache__/
 *.log
 
 # Media
-/media/
+cvbackend/media/
