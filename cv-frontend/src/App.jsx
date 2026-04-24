@@ -8,6 +8,12 @@ import AdminDashboardPage from './pages/AdminDashboardPage';
 import QRPage from './pages/QRPage';
 import HRLogin from './components/HRLogin';
 import ProtectedRoute from './components/ProtectedRoute';
+import Jobs from './pages/Jobs';
+import JobList from './pages/JobList';
+import EditJob from './pages/EditJob';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import ResetPassword from './pages/ResetPassword';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -27,6 +33,16 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/jobs" element={<Jobs />} />
+
+        <Route path="/jobs-list" element={<JobList />} />
+
+        <Route path="/edit-job/:id" element={<EditJob />} />
+
+          <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+
+        <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
       </Routes>
     </BrowserRouter>
     </>

@@ -14,19 +14,73 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from rest_framework.permissions import AllowAny
 
+
+from django.utils.http import urlsafe_base64_decode
+from django.utils.encoding import force_str
+from django.contrib.auth.tokens import default_token_generator
+
+import random
+import string
+from django.core.mail import send_mail
+from django.conf import settings
+
 # ---------------------------
 # Student APIs
 # ---------------------------
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
+
 class StudentCreate(APIView):
-    permission_classes = [AllowAny]  # Protected
-    authentication_classes = [] 
+    permission_classes = [AllowAny]
+    authentication_classes = []
 
     def post(self, request):
         serializer = StudentSerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save()
-            return Response({"message": "Student added"}, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            student = serializer.save()
+            email = student.email
+
+            # Create user
+            user = User.objects.create_user(
+                username=email,
+                email=email,
+            )
+            user.set_unusable_password()
+            user.save()
+
+            # 🔥 VERY IMPORTANT LINE
+            student.user = user
+            student.save()
+
+            # 🔐 Generate reset token
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            token = default_token_generator.make_token(user)
+
+            reset_url = f"http://192.168.1.14:5173/reset-password/{uid}/{token}"
+
+            send_mail(
+                subject="Set Your Password",
+                message=f"""
+Hello {student.name},
+
+Your account has been created.
+
+Click below link to set your password:
+{reset_url}
+
+Thank you.
+""",
+                from_email=settings.EMAIL_HOST_USER,
+                recipient_list=[email],
+            )
+
+            return Response(
+                {"message": "Student created. Password reset link sent."},
+                status=201
+            )
+
+        return Response(serializer.errors, status=400)
 
 
 class StudentList(APIView):
@@ -78,3 +132,37 @@ def hr_login(request):
         "access": str(refresh.access_token),
         "refresh": str(refresh)
     })
+
+
+@api_view(["POST"])
+def reset_password(request):
+    uid = request.data.get("uid")
+    token = request.data.get("token")
+    password = request.data.get("new_password")
+
+    if not uid or not token or not password:
+        return Response({"error": "Missing data"}, status=400)
+
+    try:
+        uid = force_str(urlsafe_base64_decode(uid))
+        user = User.objects.get(pk=uid)
+    except User.DoesNotExist:
+        return Response({"error": "Invalid user"}, status=400)
+
+    if default_token_generator.check_token(user, token):
+        user.set_password(password)
+        user.save()
+        return Response({"message": "Password reset success"})
+    return Response({"error": "Invalid token"}, status=400)
+
+
+# ----------------------
+# StudentMe
+# ----------------------
+class StudentMe(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        student = Student.objects.get(user=request.user)
+        serializer = StudentSerializer(student)
+        return Response(serializer.data)

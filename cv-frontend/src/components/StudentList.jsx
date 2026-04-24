@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import API from "../api";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";  // ⬅ added Link import
 import "./StudentList.css";
 import logo from "../assets/lg.png";
 
@@ -17,13 +17,13 @@ function StudentList() {
 
   // Logout function
   const handleLogout = () => {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("refresh_token");
-    navigate("/hrlogin"); // redirect to login page
+    localStorage.removeItem("access");
+    localStorage.removeItem("refresh");
+    navigate("/hrlogin");
   };
 
-  // Optional: get username/email from token if needed
-  const username = "HR"; // you can parse JWT here if you want dynamic username
+  // If you want dynamic HR name from localStorage
+  const username = localStorage.getItem("hr_name") || "";  // now no HR text
 
   return (
     <>
@@ -32,15 +32,20 @@ function StudentList() {
         <div>
           <img src={logo} alt="Cybersquare Logo" className="logo" />
         </div>
+
         <div>
           <h1>Students Details Portal</h1>
         </div>
         <div className="profile-section">
-          <span className="username">{username}</span>
+          <Link to="/jobs-list" className="nav-link">Jobs</Link>
+          <Link to="/jobs" className="nav-link">AddJob</Link>
+
           <button className="logout-btn" onClick={handleLogout}>
             Logout
           </button>
         </div>
+
+
       </div>
 
       {/* Student Cards */}

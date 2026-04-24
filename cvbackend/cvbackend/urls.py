@@ -26,6 +26,7 @@ urlpatterns = [
     path('internsdetails/', include('internsdetails.urls')),
     path("qr/", generate_qr, name="generate_qr"),
     path("auth/", include("internsdetails.urls")),
+    path("job/", include("job.urls")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

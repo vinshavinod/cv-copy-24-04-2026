@@ -1,0 +1,45 @@
+.editjob-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.editjob-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.editjob-form label {
+  font-weight: 600;
+  margin-top: 12px;
+  display: block;
+}
+
+.editjob-form input,
+.editjob-form textarea {
+  width: 470px;
+  margin-top: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  /* padding-right: 10px; */
+}
+
+.btn-update {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: #263b5e;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-update:hover {
+  background: #c70b0b;
+}

@@ -144,6 +144,29 @@
   background-color: #e04344;
 }
 
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  justify-content: space-evenly;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 20px;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.navbar button{
+  font-size: 15px;
+  font-weight: 600;
+}
 
 /* ===============================
    RESPONSIVE DESIGN ADDED HERE
@@ -191,3 +214,5 @@
     width: 95%;
   }
 }
+
+

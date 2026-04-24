@@ -17,8 +17,10 @@ function HRLogin() {
       password: password,
     })
       .then((res) => {
-        localStorage.setItem("access_token", res.data.access);
-        localStorage.setItem("refresh_token", res.data.refresh);
+        // ✅ Use SAME keys everywhere
+        localStorage.setItem("access", res.data.access);
+        localStorage.setItem("refresh", res.data.refresh);
+
         navigate("/admin");
       })
       .catch(() => {
@@ -30,7 +32,9 @@ function HRLogin() {
     <div className="login-container">
       <form className="login-box" onSubmit={handleLogin}>
         <h2>HR Login</h2>
+
         {error && <p className="error-msg">{error}</p>}
+
         <input
           type="text"
           placeholder="Email / Username"
@@ -38,6 +42,7 @@ function HRLogin() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
+
         <input
           type="password"
           placeholder="Password"
@@ -45,6 +50,7 @@ function HRLogin() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
+
         <button type="submit">Login</button>
       </form>
     </div>

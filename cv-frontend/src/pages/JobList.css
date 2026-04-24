@@ -1,0 +1,158 @@
+/* ======= JOB LIST PAGE ======= */
+
+/* Container */
+.joblist-wrapper {
+  padding: 40px 40px;
+  background: #f3f6fb;
+  min-height: 100vh;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0f265c;
+  margin-bottom: 35px;
+}
+
+/* Grid Fix */
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+  justify-content: center;
+  align-items: start;
+  padding: 0 20px;
+}
+
+/* Job Card */
+.job-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 25px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: 0.2s ease-in-out;
+  width: 300px;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+
+/* Job Title & Company */
+.job-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1b1b1b;
+}
+
+.company {
+  color: #0057ff;
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Info Row */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* Description */
+.description {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+/* Action Buttons */
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #263b5e;
+  color: white;
+}
+
+.delete-btn {
+  background: #c70b0b;
+  color: white;
+}
+
+.edit-btn:hover {
+   background: linear-gradient(90deg, #263b5e, #c70b0b);
+  
+}
+
+.delete-btn:hover {
+   background: linear-gradient(90deg, #263b5e, #c70b0b);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: white;
+  width: 340px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.cancel, .confirm {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.cancel {
+  background: #263b5e;
+}
+
+.confirm {
+  background: #c70b0b;
+  color: white;
+}
